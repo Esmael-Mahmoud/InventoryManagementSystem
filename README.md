@@ -1,44 +1,55 @@
-# Inventory Management System
+# 📦 Inventory Management System
 
-A full-stack web application built with **ASP.NET Core MVC** and **Entity Framework Core**, designed to help businesses efficiently manage inventory, track products, users, and roles.
+A full-stack web application built with **ASP.NET Core MVC (.NET 9)** and **Entity Framework Core** for managing products, warehouses, suppliers and stock movements, with role-based access.
 
-## 🛠 Tech Stack
+## 🛠️ Tech stack
 
-- **Backend:** ASP.NET Core MVC (.NET 6+)
-- **Frontend:** Razor Views + Bootstrap
-- **ORM:** Entity Framework Core
+- **Backend:** ASP.NET Core MVC (.NET 9), C#
+- **Frontend:** Razor views and Bootstrap
+- **ORM:** Entity Framework Core (code first, migrations)
 - **Database:** SQL Server
-- **Authentication:** ASP.NET Identity (Role-based)
-- 
+- **Authentication:** ASP.NET Core Identity with roles (Admin, Manager)
 
 ## ✨ Features
 
-- ✅ User Registration & Authentication
-- ✅ Role-based Authorization (Admin, Manager)
-- ✅ CRUD Operations for:
-  - Categories
-  - Products
-  - Warehouses
-  - Suppliers
-  - Inventory Items
-- ✅ Product Inventory Management
-- ✅ Stock In / Stock Out Transactions
-- ✅ File Uploads for Product Images
-- ✅ Search & Filter Functionality
-- ✅ Dashboard with Stats & Reports
-- ✅ Responsive UI using Bootstrap
+- ✅ User registration and authentication
+- ✅ Role-based authorization (Admin, Manager)
+- ✅ CRUD for categories, products, product attributes, warehouses, suppliers and inventory items
+- ✅ Stock-in and stock-out transactions
+- ✅ Product image uploads
+- ✅ Search and filtering
+- ✅ Responsive UI with Bootstrap
 
-## 🚀 Getting Started
+## 🚀 Getting started
 
 ### Prerequisites
 
-- .NET 6 SDK
+- .NET 9 SDK
 - SQL Server (LocalDB or Express)
-- Visual Studio 2022+ or VS Code
+- Visual Studio 2022 or VS Code
 
-### Setup Instructions
+### Setup
 
 1. **Clone the repository**
+
    ```bash
-   git clone https://github.com/EbrahimShabann/InventoryManagementSystem.git
+   git clone https://github.com/Esmael-Mahmoud/InventoryManagementSystem.git
    cd InventoryManagementSystem
+   ```
+
+2. **Add the connection string.** The app reads `ConnectionStrings:cs`. Set it with User Secrets:
+
+   ```bash
+   cd InventoryManagementSystem
+   dotnet user-secrets init
+   dotnet user-secrets set "ConnectionStrings:cs" "Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=InventoryDb;Integrated Security=True;Trust Server Certificate=True"
+   cd ..
+   ```
+
+3. **Create the database and run the app**
+
+   ```bash
+   cd InventoryManagementSystem
+   dotnet ef database update
+   dotnet run
+   ```
